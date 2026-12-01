@@ -3983,14 +3983,14 @@ use-chardet-on-py3 = ["chardet (>=3.0.2,<8)"]
 
 [[package]]
 name = "rope"
-version = "1.15.0"
+version = "1.15.2"
 description = "a python refactoring library..."
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "rope-1.15.0-py3-none-any.whl", hash = "sha256:1445f5c6eb3c2c6eda9f9532ed02513a09c1694bfee4a9291f7a86a990ac44a1"},
-    {file = "rope-1.15.0.tar.gz", hash = "sha256:a9e82c9f5ca5a1054387c22fdf6c9de9e948af556138bda57d4da81d3378793a"},
+    {file = "rope-1.15.2-py3-none-any.whl", hash = "sha256:77396ccec561815e8eeca6d2223a93e0d1d7488dcfa3e094cd301d7327cd756e"},
+    {file = "rope-1.15.2.tar.gz", hash = "sha256:7ce304aa86350d9454533b6817d0c7c01301b0a4fad356d8372b5d77df35756f"},
 ]
 
 [package.dependencies]
