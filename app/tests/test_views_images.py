@@ -282,61 +282,67 @@ def describe_detail(expect, client):
         def watermark_settings(monkeypatch):
             monkeypatch.setattr(settings, "ALLOWED_WATERMARKS", ["example.com"])
 
+        @pytest.fixture(params=["/images/fry/test.png", "/images/fry.png"])
+        def path(request):
+            return request.param
+
         @pytest.fixture
-        def default_content(watermark_settings):
-            request, response = client.get("/images/fry/test.png")
+        def default_content(watermark_settings, path):
+            request, response = client.get(path)
             return response.content
 
-        def it_returns_a_unique_image(default_content):
+        def it_returns_a_unique_image(path, default_content):
             request, response = client.get(
-                "/images/fry/test.png?watermark=example.com",
+                f"{path}?watermark=example.com",
                 allow_redirects=False,
             )
             expect(response.status) == 200
             expect(len(response.content)) != len(default_content)
 
         @pytest.mark.parametrize("extension", ["png", "jpg"])
-        def it_rejects_unknown_watermarks(extension):
+        def it_rejects_unknown_watermarks(path, extension):
+            base = path.rsplit(".", 1)[0] + f".{extension}"
             request, response = client.get(
-                f"/images/fry/test.{extension}?watermark=foobar",
+                f"{base}?watermark=foobar",
                 allow_redirects=False,
             )
             expect(response.status) == 302
-            expect(response.headers["Location"]) == f"/images/fry/test.{extension}"
+            expect(response.headers["Location"]) == base
 
         @pytest.mark.parametrize("extension", ["png", "jpg"])
-        def it_removes_redundant_watermarks(extension):
+        def it_removes_redundant_watermarks(path, extension):
+            base = path.rsplit(".", 1)[0] + f".{extension}"
             request, response = client.get(
-                f"/images/fry/test.{extension}?watermark=memegen.link",
+                f"{base}?watermark=memegen.link",
                 allow_redirects=False,
             )
             expect(response.status) == 302
-            expect(response.headers["Location"]) == f"/images/fry/test.{extension}"
+            expect(response.headers["Location"]) == base
 
         @patch(
             "app.utils.meta.authenticate",
             AsyncMock(return_value={"image_access": True}),
         )
-        def it_accepts_custom_values_when_authenticated():
+        def it_accepts_custom_values_when_authenticated(path):
             request, response = client.get(
-                "/images/fry/test.png?watermark=mydomain.com",
+                f"{path}?watermark=mydomain.com",
                 allow_redirects=False,
             )
             expect(response.status) == 200
 
-        def it_rejects_invalid_authentication():
+        def it_rejects_invalid_authentication(path):
             request, response = client.get(
-                "/images/fry/test.png?watermark=blank",
+                f"{path}?watermark=blank",
                 headers={"X-API-KEY": "foobar"},
                 allow_redirects=False,
             )
             expect(response.status) == 302
-            expect(response.headers["Location"]) == "/images/fry/test.png"
+            expect(response.headers["Location"]) == path
 
-        def it_is_disabled_automatically_for_small_images():
-            small_content = client.get("/images/fry/test.png?width=300")[1].content
+        def it_is_disabled_automatically_for_small_images(path):
+            small_content = client.get(f"{path}?width=300")[1].content
             request, response = client.get(
-                "/images/fry/test.png?width=300&watermark=example.com",
+                f"{path}?width=300&watermark=example.com",
                 allow_redirects=False,
             )
             expect(response.status) == 200

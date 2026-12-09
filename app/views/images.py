@@ -160,91 +160,62 @@ IMAGE_PARAMETERS = [
     (
         "style",
         str,
-        dedent("""
-            Alternate visual variant from the template's `styles` array, OR an HTTPS
-            URL to use as a custom overlay image. For templates with `overlays > 1`,
-            may be repeated to set each slot independently. Unknown style names return
-            HTTP 422, not the default render.
-            """),
+        "Variant from the template options or an image URL for a custom overlay.",
     ),
     (
         "font",
         str,
-        dedent("""
-            Font `id` or `alias` overriding the template default (`GET /fonts/`).
-            Unknown values return HTTP 422; the image still renders with the template
-            default font.
-            """),
+        "Font `id` or `alias` overriding the template default.",
     ),
     (
         "layout",
         str,
-        dedent("""
-            Text layout: `default` or `top`. The `top` layout places all text at the
-            top of the image rather than in the template's default text regions.
-            """),
+        "Alternate `top` layout places all text at the top of the image.",
     ),
     (
         "width",
         int,
-        dedent("""
-            Output width in pixels. If both `width` and `height` are supplied, the image
-            is padded to fit while preserving aspect ratio. Values between 1 and 9 are
-            rejected with HTTP 422.
-            """),
+        "Output width in pixels.",
     ),
     (
         "height",
         int,
-        "Output height in pixels. See `width` for combined behavior.",
+        "Output height in pixels.",
     ),
     (
         "color",
         str,
-        dedent("""
-            Comma-separated `<text>,<outline>` pair. Each value is an HTML color name
-            or hex code (with or without a leading `#`).
-            """),
+        "Comma-separated HTML color names or hex codes.",
     ),
     (
         "background",
         str,
-        dedent("""
-            Custom background image URL. Composes with `style=<url>` overlays.
-            """),
+        "Custom background image URL. Composes with `style=<url>` overlays.",
     ),
     (
         "center",
         str,
-        dedent("""
-            Comma-separated `<x>,<y>` fractional coordinates (0.0–1.0) for overlay center
-            within its slot. Most useful with `style=<url>`.
-            """),
+        "Comma-separated `<x>,<y>` ratio for overlay center within its slot.",
     ),
     (
         "scale",
         float,
-        dedent("""
-            Multiplier applied to the overlay's default size. Most useful with
-            `style=<url>`.
-            """),
+        "Multiplier applied to the overlay's default size.",
     ),
     (
         "frames",
         int,
-        dedent("""
-            Maximum number of frames to render in animated output. 0 (default) means no
-            cap. Use this to bound response size and render time on long animations.
-            """),
+        "Maximum number of frames to render in animated output.",
+    ),
+    (
+        "watermark",
+        str,
+        "Overlay text drawn in the image corner. Authenticated requests may set a custom string, or `none` to disable the watermark.",
     ),
     (
         "status",
         int,
-        dedent("""
-            Override the HTTP response status code. Primarily used internally by the
-            `POST /images/` → redirect flow to propagate a `201 Created` semantic to the
-            final image fetch. Most clients should not need to set this directly.
-            """),
+        "Override the HTTP response status code. Most clients should not need to set this directly.",
     ),
 ]
 
@@ -298,7 +269,24 @@ async def detail_blank(request: Request, template_filename: str):
         )
         return response.redirect(utils.urls.clean(url), status=301)
 
-    return await render_image(request, template_id, extension=extension)
+    url, updated = await utils.meta.tokenize(request, request.url)
+    if updated:
+        return response.redirect(url, status=302)
+
+    watermark, updated = await utils.meta.get_watermark(request)
+    if updated:
+        # TODO: Move this pattern to utils
+        params = {k: v for k, v in request.args.items() if k != "watermark"}
+        url = request.app.url_for(
+            "Images.detail_blank",
+            template_filename=template_filename,
+            **params,
+        )
+        return response.redirect(utils.urls.clean(url), status=302)
+
+    return await render_image(
+        request, template_id, watermark=watermark, extension=extension
+    )
 
 
 @blueprint.get(r"/<template_id:slug>/<text_filepath:[^/].*\.\w+>")
