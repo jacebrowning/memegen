@@ -1,0 +1,52 @@
+name: Days Without Accidents
+source: https://imgflip.com/memetemplate/427308417/0-days-without-Lenny-Simpsons
+keywords:
+  - The Simpsons
+  - Lenny
+  - safety
+  - days without incidents
+text:
+  - style: none
+    color: black
+    font: comic
+    anchor_x: 0.116
+    anchor_y: 0.227
+    angle: 7.5
+    scale_x: 0.13
+    scale_y: 0.16
+    align: center
+    start: 0.0
+    stop: 1.0
+  - style: none
+    color: black
+    font: comic
+    anchor_x: 0.088
+    anchor_y: 0.62
+    angle: 5.0
+    scale_x: 0.12
+    scale_y: 0.18
+    align: center
+    start: 0.0
+    stop: 1.0
+  - style: upper
+    color: black
+    font: thin
+    anchor_x: 0.545
+    anchor_y: 0.27
+    angle: 2.0
+    scale_x: 0.43
+    scale_y: 0.25
+    align: center
+    start: 0.0
+    stop: 1.0
+example:
+  - '14'
+  - '0'
+  - an accident
+overlay:
+  - center_x: 0.5
+    center_y: 0.5
+    angle: 0.0
+    scale: 0.25
+    start: 0.0
+    stop: 1.0
