@@ -77,7 +77,7 @@ mkdocs = "^1.2.3"
 # Utilities
 honcho = "^2.0"
 ipdb = "*"
-rope = "^1.15"
+rope = "^1.16"
 watchdog = { version = "^7.1", extras = ["watchmedo"] }
 
 [tool.black]

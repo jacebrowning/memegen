@@ -3983,14 +3983,14 @@ use-chardet-on-py3 = ["chardet (>=3.0.2,<8)"]
 
 [[package]]
 name = "rope"
-version = "1.15.2"
+version = "1.16.0"
 description = "a python refactoring library..."
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "rope-1.15.2-py3-none-any.whl", hash = "sha256:77396ccec561815e8eeca6d2223a93e0d1d7488dcfa3e094cd301d7327cd756e"},
-    {file = "rope-1.15.2.tar.gz", hash = "sha256:7ce304aa86350d9454533b6817d0c7c01301b0a4fad356d8372b5d77df35756f"},
+    {file = "rope-1.16.0-py3-none-any.whl", hash = "sha256:b4345d9cd7726ca98615b3310daca411552b5b5f79a65f53eee98e31ca3c3f86"},
+    {file = "rope-1.16.0.tar.gz", hash = "sha256:396896fe82f58c0f3af8e886461be77e65746e4365bcc0cfcfe25a7c007158a2"},
 ]
 
 [package.dependencies]
@@ -5068,4 +5068,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "a2f67d5e9ba90a4531b395a1c24eb3e93185ae54ad5ead1617e2311f8716e558"
+content-hash = "485a07064a544f4fb64c2652c86921d3c5082791a6e07593270e5a0adf54be72"
