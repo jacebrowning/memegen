@@ -1,0 +1,44 @@
+name: Who Would Win?
+source: https://knowyourmeme.com/memes/who-would-win
+keywords:
+  - Versus
+  - Matchup
+text:
+  - style: default
+    color: black
+    font: thick
+    anchor_x: 0.03
+    anchor_y: 0.2
+    angle: 0.0
+    scale_x: 0.43
+    scale_y: 0.76
+    align: center
+    start: 0.0
+    stop: 1.0
+  - style: default
+    color: black
+    font: thick
+    anchor_x: 0.54
+    anchor_y: 0.2
+    angle: 0.0
+    scale_x: 0.43
+    scale_y: 0.76
+    align: center
+    start: 0.0
+    stop: 1.0
+example:
+  - a test suite with 2,000 tests
+  - one missing semicolon
+overlay:
+  - center_x: 0.26
+    center_y: 0.58
+    angle: 0.0
+    scale: 0.6
+    start: 0.0
+    stop: 1.0
+  - center_x: 0.75
+    center_y: 0.58
+    angle: 0.0
+    scale: 0.6
+    start: 0.0
+    stop: 1.0
