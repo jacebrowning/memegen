@@ -1,0 +1,39 @@
+name: Obama Awards Obama a Medal
+source: https://knowyourmeme.com/memes/obama-awards-obama-a-medal
+keywords:
+  - Self Award
+  - Medal of Freedom
+  - Patting Myself on the Back
+text:
+  - style: upper
+    color: white
+    font: thick
+    anchor_x: 0.03
+    anchor_y: 0.78
+    angle: 0.0
+    scale_x: 0.44
+    scale_y: 0.2
+    align: center
+    start: 0.0
+    stop: 1.0
+  - style: upper
+    color: white
+    font: thick
+    anchor_x: 0.53
+    anchor_y: 0.78
+    angle: 0.0
+    scale_x: 0.44
+    scale_y: 0.2
+    align: center
+    start: 0.0
+    stop: 1.0
+example:
+  - me, for drinking one glass of water
+  - me
+overlay:
+  - center_x: 0.5
+    center_y: 0.5
+    angle: 0.0
+    scale: 0.25
+    start: 0.0
+    stop: 1.0
