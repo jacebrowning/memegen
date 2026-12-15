@@ -1,0 +1,27 @@
+name: Don't Make Me Tap the Sign
+source: https://knowyourmeme.com/memes/dont-make-me-tap-the-sign
+keywords:
+  - Tap the Sign
+  - Bus Driver
+  - The Simpsons
+text:
+  - style: default
+    color: black
+    font: thin
+    anchor_x: 0.25
+    anchor_y: 0.6
+    angle: 0.0
+    scale_x: 0.62
+    scale_y: 0.16
+    align: center
+    start: 0.0
+    stop: 1.0
+example:
+  - read the docs before opening an issue
+overlay:
+  - center_x: 0.51
+    center_y: 0.73
+    angle: 0.0
+    scale: 0.75
+    start: 0.0
+    stop: 1.0
