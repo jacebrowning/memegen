@@ -30,9 +30,15 @@ example:
   - a test suite with 2,000 tests
   - one missing semicolon
 overlay:
-  - center_x: 0.5
-    center_y: 0.5
+  - center_x: 0.26
+    center_y: 0.58
     angle: 0.0
-    scale: 0.25
+    scale: 0.6
+    start: 0.0
+    stop: 1.0
+  - center_x: 0.75
+    center_y: 0.58
+    angle: 0.0
+    scale: 0.6
     start: 0.0
     stop: 1.0
