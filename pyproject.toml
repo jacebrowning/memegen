@@ -47,7 +47,7 @@ uvicorn = "~0.55.0"
 
 # Formatting
 isort = "^8.0"
-black = "^26.10"
+black = "^26.12"
 
 # Type Checking
 mypy = "^2.4.1"

@@ -1,0 +1,28 @@
+name: What Gives People Feelings of Power
+source: https://knowyourmeme.com/memes/what-gives-people-feelings-of-power
+keywords:
+  - Feelings of Power
+  - Money
+  - Status
+  - Bar Chart
+text:
+  - style: upper
+    color: black
+    font: comic
+    anchor_x: 0.01
+    anchor_y: 0.79
+    angle: 0.0
+    scale_x: 0.31
+    scale_y: 0.14
+    align: center
+    start: 0.0
+    stop: 1.0
+example:
+  - approving pull requests
+overlay:
+  - center_x: 0.5
+    center_y: 0.5
+    angle: 0.0
+    scale: 0.25
+    start: 0.0
+    stop: 1.0
