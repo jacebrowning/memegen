@@ -1,0 +1,51 @@
+name: Cat Looks Inside
+source: https://knowyourmeme.com/memes/cat-looks-inside
+keywords:
+  - Greentext
+  - Cat
+  - Look Inside
+text:
+  - style: default
+    color: '#789922'
+    font: thin
+    anchor_x: 0.07
+    anchor_y: 0.022
+    angle: 0.0
+    scale_x: 0.91
+    scale_y: 0.08
+    align: left
+    start: 0.0
+    stop: 1.0
+  - style: default
+    color: '#789922'
+    font: thin
+    anchor_x: 0.07
+    anchor_y: 0.112
+    angle: 0.0
+    scale_x: 0.91
+    scale_y: 0.08
+    align: left
+    start: 0.0
+    stop: 1.0
+  - style: default
+    color: '#789922'
+    font: thin
+    anchor_x: 0.07
+    anchor_y: 0.202
+    angle: 0.0
+    scale_x: 0.91
+    scale_y: 0.08
+    align: left
+    start: 0.0
+    stop: 1.0
+example:
+  - open the legacy codebase
+  - look inside
+  - spaghetti
+overlay:
+  - center_x: 0.5
+    center_y: 0.5
+    angle: 0.0
+    scale: 0.25
+    start: 0.0
+    stop: 1.0
