@@ -2143,17 +2143,18 @@ files = [
 
 [[package]]
 name = "locust"
-version = "2.47.0"
+version = "2.48.0"
 description = "Developer-friendly load testing framework"
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "locust-2.47.0-py3-none-any.whl", hash = "sha256:a773af200bb93b1bed0b99c48c18f11343ed159803a8af3ee3ad0696b05b7d09"},
-    {file = "locust-2.47.0.tar.gz", hash = "sha256:70ffe28cdb7a3224a4efb60b31d585c26343d5679fec8d5b18017ffb6893b423"},
+    {file = "locust-2.48.0-py3-none-any.whl", hash = "sha256:b845b08e87d98100e3f7603836848b92c117938560297c1f46874ec6207d91e6"},
+    {file = "locust-2.48.0.tar.gz", hash = "sha256:04e97a9c691834c5203c12e9f3c6e91a1b64cd073809b7f238eace3bdd317ce2"},
 ]
 
 [package.dependencies]
+certifi = ">=2026.10.19"
 configargparse = ">=1.7.1"
 flask = ">=2.0.0"
 flask-cors = ">=3.0.10"
@@ -2168,13 +2169,14 @@ python-socketio = {version = ">=5.13.0", extras = ["client"]}
 pywin32 = {version = "*", markers = "sys_platform == \"win32\""}
 pyzmq = ">=25.0.0"
 requests = ">=2.33.1"
+urllib3 = ">=2.8.0"
 werkzeug = ">=2.0.0"
 
 [package.extras]
-dns = ["dnspython (>=2.8.0)"]
+dns = ["dnspython (>=2.9.2)"]
 milvus = ["pymilvus (>=2.5.0)"]
 mqtt = ["paho-mqtt (>=2.1.0)"]
-otel = ["opentelemetry-exporter-otlp-proto-grpc (>=1.38.0)", "opentelemetry-exporter-otlp-proto-http (>=1.38.0)", "opentelemetry-instrumentation-requests (>=0.59b0)", "opentelemetry-instrumentation-urllib3 (>=0.59b0)", "opentelemetry-sdk (>=1.38.0)"]
+otel = ["opentelemetry-exporter-otlp-proto-grpc (>=1.45.2)", "opentelemetry-exporter-otlp-proto-http (>=1.45.2)", "opentelemetry-instrumentation-requests (>=0.66b2)", "opentelemetry-instrumentation-urllib3 (>=0.66b2)", "opentelemetry-sdk (>=1.45.2)"]
 qdrant = ["qdrant-client (>=1.16.2)"]
 
 [[package]]
@@ -5068,4 +5070,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "b8c748d728dc89b067505527a530812281e8bb227524f1d72c7a87e0f840d22d"
+content-hash = "c75a8c6e1145c40c821ea6ee1329497128e43c7d64dcd7d1cf8c818390b85f64"
