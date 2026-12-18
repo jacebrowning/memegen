@@ -46,7 +46,7 @@ uvicorn = "~0.55.0"
 [tool.poetry.group.dev.dependencies]
 
 # Formatting
-isort = "^8.0"
+isort = "^9.0"
 black = "^26.12"
 
 # Type Checking
