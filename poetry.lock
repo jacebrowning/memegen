@@ -2001,14 +2001,14 @@ files = [
 
 [[package]]
 name = "khatt"
-version = "0.12.0"
+version = "0.19.0"
 description = "Correct Arabic text for Python: on images, in video subtitles and as terminal art, with no system libraries"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "khatt-0.12.0-py3-none-any.whl", hash = "sha256:c6303cfca89f4f88b7c815a3d268249ff11ee659ff57e941ed72ad585da02b88"},
-    {file = "khatt-0.12.0.tar.gz", hash = "sha256:93db4ecf8cd9e3543cca0dfec49df841ac0b3ebc4d4dee9f5b23ec0ae79f3917"},
+    {file = "khatt-0.19.0-py3-none-any.whl", hash = "sha256:053c07e5d75bf26b4d9bc8056ae098d2f2c985fe6fe689a31a11db8adca56ec0"},
+    {file = "khatt-0.19.0.tar.gz", hash = "sha256:68eaa3a2ffeac89a84ebdb73a2c6334a63244fffb969e7e12dd4b00753bf351e"},
 ]
 
 [package.dependencies]
@@ -2017,6 +2017,7 @@ python-bidi = ">=0.6.11"
 uharfbuzz = ">=0.55.0"
 
 [package.extras]
+fonts = ["khatt-fonts (>=1.1.0)"]
 video = ["moviepy (>=2.2.1)"]
 
 [[package]]
@@ -5128,4 +5129,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "3e1b8d5b2781e7f2f16e3b9e217fd3021d05850cb9f2a917190524a4ccdf8146"
+content-hash = "13e48b75662320e47057f2af300868628764968a677c2d527d68bf171ebd7545"
