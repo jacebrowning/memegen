@@ -148,8 +148,15 @@ async def render_image(
     logger.info(f"Rendering image: {utils.urls.redact(request.url)}")
 
     lines = utils.text.decode(slug)
-    status = int(utils.urls.arg(request.args, "200", "status"))
-    frames = int(request.args.get("frames", 0))
+    try:
+        status = int(utils.urls.arg(request.args, "200", "status"))
+        frames = int(request.args.get("frames", 0))
+        if frames < 0:
+            raise ValueError(f"Frames must not be negative: {frames}")
+    except ValueError as e:
+        logger.error(f"Invalid status or frames: {e}")
+        status = 422
+        frames = 0
     style = utils.urls.arg(request.args, "default", "style")
 
     animated = extension in settings.ANIMATED_EXTENSIONS
@@ -226,7 +233,7 @@ async def render_image(
 
     try:
         size = int(request.args.get("width", 0)), int(request.args.get("height", 0))
-        if 0 < size[0] < 10 or 0 < size[1] < 10:
+        if any(d < 0 or 0 < d < 10 for d in size):
             raise ValueError(f"Dimensions are too small: {size}")
     except ValueError as e:
         logger.error(f"Invalid size: {e}")
