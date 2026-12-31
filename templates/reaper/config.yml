@@ -8,10 +8,10 @@ text:
     color: white
     font: thick
     anchor_x: 0.04
-    anchor_y: 0.3
+    anchor_y: 0.284
     angle: 0.0
     scale_x: 0.19
-    scale_y: 0.2
+    scale_y: 0.189
     align: center
     start: 0.0
     stop: 1.0
@@ -19,10 +19,10 @@ text:
     color: white
     font: thick
     anchor_x: 0.29
-    anchor_y: 0.3
+    anchor_y: 0.284
     angle: 0.0
     scale_x: 0.19
-    scale_y: 0.2
+    scale_y: 0.189
     align: center
     start: 0.0
     stop: 1.0
@@ -30,10 +30,10 @@ text:
     color: white
     font: thick
     anchor_x: 0.5
-    anchor_y: 0.62
+    anchor_y: 0.586
     angle: 0.0
     scale_x: 0.24
-    scale_y: 0.2
+    scale_y: 0.189
     align: center
     start: 0.0
     stop: 1.0
@@ -41,10 +41,10 @@ text:
     color: white
     font: thick
     anchor_x: 0.69
-    anchor_y: 0.3
+    anchor_y: 0.284
     angle: 0.0
     scale_x: 0.22
-    scale_y: 0.2
+    scale_y: 0.189
     align: center
     start: 0.0
     stop: 1.0
@@ -55,20 +55,20 @@ example:
   - wristwatches
 overlay:
   - center_x: 0.11
-    center_y: 0.39
+    center_y: 0.369
     angle: 0.0
-    scale: 0.16
+    scale: 0.151
     start: 0.0
     stop: 1.0
   - center_x: 0.38
-    center_y: 0.42
+    center_y: 0.397
     angle: 0.0
-    scale: 0.24
+    scale: 0.227
     start: 0.0
     stop: 1.0
   - center_x: 0.82
-    center_y: 0.27
+    center_y: 0.255
     angle: 0.0
-    scale: 0.28
+    scale: 0.265
     start: 0.0
     stop: 1.0

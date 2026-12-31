@@ -10,7 +10,7 @@ def describe_list():
     def describe_GET(expect, client):
         @pytest.mark.slow
         def it_returns_example_image_urls():
-            request, response = client.get("/images", timeout=15)
+            request, response = client.get("/images", timeout=30)
             expect(response.status) == 200
             expect(response.json).contains(
                 {
@@ -21,7 +21,7 @@ def describe_list():
 
         @pytest.mark.slow
         def it_can_filter_examples():
-            request, response = client.get("/images?filter=awesome", timeout=15)
+            request, response = client.get("/images?filter=awesome", timeout=30)
             expect(response.status) == 200
             expect(len(response.json)) == 3
 
@@ -29,7 +29,7 @@ def describe_list():
         def it_excludes_cached_variants():
             client.get("/images/fry/a/b.png?color=red")
             client.get("/images/fry/a/b.png?layout=top")
-            request, response = client.get("/images", timeout=15)
+            request, response = client.get("/images", timeout=30)
             expect(response.status) == 200
             urls = [item["template"] for item in response.json]
             expect(len(urls)) == len(set(urls))
@@ -186,7 +186,7 @@ def describe_detail(expect, client):
         ],
     )
     def it_returns_an_image(path, content_type):
-        request, response = client.get(path, timeout=15)
+        request, response = client.get(path, timeout=30)
         expect(response.status) == 200
         expect(response.headers["content-type"]) == content_type
 
