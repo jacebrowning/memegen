@@ -240,6 +240,29 @@ def describe_detail(expect, client):
         expect(response.status) == 422
         expect(response.headers["content-type"]) == "image/jpeg"
 
+    def it_rejects_negative_sizes():
+        request, response = client.get("/images/fry/test.jpg?height=-5")
+        expect(response.status) == 422
+        expect(response.headers["content-type"]) == "image/jpeg"
+
+        request, response = client.get("/images/fry/test.jpg?width=-5")
+        expect(response.status) == 422
+        expect(response.headers["content-type"]) == "image/jpeg"
+
+    def it_rejects_invalid_frames():
+        request, response = client.get("/images/fry/test.jpg?frames=abc")
+        expect(response.status) == 422
+        expect(response.headers["content-type"]) == "image/jpeg"
+
+        request, response = client.get("/images/fry/test.jpg?frames=-1")
+        expect(response.status) == 422
+        expect(response.headers["content-type"]) == "image/jpeg"
+
+    def it_rejects_invalid_status():
+        request, response = client.get("/images/fry/test.jpg?status=abc")
+        expect(response.status) == 422
+        expect(response.headers["content-type"]) == "image/jpeg"
+
     def it_rejects_extremely_long_urls():
         text = "test-" * 50
         request, response = client.get(f"/images/fry/{text}.jpg")
