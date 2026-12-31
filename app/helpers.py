@@ -1,3 +1,7 @@
+import subprocess
+from functools import cache
+from pathlib import Path
+
 from sanic import Request
 
 from . import settings, utils
@@ -19,12 +23,49 @@ def get_valid_templates(
     return [template.jsonify(request) for template in templates]
 
 
+@cache
+def _get_added_times() -> dict[str, int]:
+    """Map template IDs to the Unix time their config was first committed."""
+    root = Path(__file__).parent.parent
+    try:
+        output = subprocess.run(
+            [
+                "git",
+                "log",
+                "--diff-filter=A",
+                "--name-only",
+                "--format=@%ct",
+                "--",
+                "templates/*/config.yml",
+            ],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+
+    times: dict[str, int] = {}
+    timestamp = 0
+    for line in output.splitlines():
+        if line.startswith("@"):
+            timestamp = int(line[1:])
+        elif line:
+            # Commits are listed newest first, so the oldest one wins
+            times[line.split("/")[1]] = timestamp
+    return times
+
+
 def get_example_images(
     request: Request, query: str = "", *, animated: bool | None = None
 ) -> list[tuple[str, str, str]]:
     templates = Template.objects.filter(valid=True, _exclude="_custom")
     if query:
         templates = [t for t in templates if t.matches(query)]
+    elif settings.DEBUG:
+        added = _get_added_times()
+        templates = sorted(templates, key=lambda t: (-added.get(t.id, 0), t.id))
     else:
         templates = sorted(templates)
 
