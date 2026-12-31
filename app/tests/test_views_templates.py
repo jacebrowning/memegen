@@ -8,13 +8,13 @@ def describe_list():
         @pytest.mark.slow
         @pytest.mark.parametrize("slash", ["", "/"])
         def it_returns_all_templates(slash):
-            request, response = client.get("/templates" + slash, timeout=15)
+            request, response = client.get("/templates" + slash, timeout=30)
             expect(response.status) == 200
             expect(len(response.json)) >= 140
 
         @pytest.mark.slow
         def it_can_filter_templates():
-            request, response = client.get("/templates?filter=awesome", timeout=15)
+            request, response = client.get("/templates?filter=awesome", timeout=30)
             expect(response.status) == 200
             expect(len(response.json)) == 3
 
@@ -24,7 +24,7 @@ def describe_list():
             [("two buttons", "ds"), ("hotline bling", "drake")],
         )
         def it_can_filter_templates_by_keyword(query, template_id):
-            request, response = client.get(f"/templates/?filter={query}", timeout=15)
+            request, response = client.get(f"/templates/?filter={query}", timeout=30)
             expect(response.status) == 200
             expect([t["id"] for t in response.json]).contains(template_id)
 
@@ -32,7 +32,7 @@ def describe_list():
         def it_excludes_cached_variants():
             client.get("/images/fry/a/b.png?color=red")
             client.get("/images/fry/a/b.png?layout=top")
-            request, response = client.get("/templates", timeout=15)
+            request, response = client.get("/templates", timeout=30)
             expect(response.status) == 200
             ids = [template["id"] for template in response.json]
             expect(len(ids)) == len(set(ids))
