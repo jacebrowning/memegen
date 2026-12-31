@@ -650,14 +650,14 @@ files = [
 
 [[package]]
 name = "bugsnag"
-version = "4.9.1"
+version = "4.9.2"
 description = "Automatic error monitoring for django, flask, etc."
 optional = false
 python-versions = "<4,>=3.5"
 groups = ["main"]
 files = [
-    {file = "bugsnag-4.9.1-py3-none-any.whl", hash = "sha256:24a36782d0775fdf6147cd75be369bc13154a665081848c109e5b7962a07ff18"},
-    {file = "bugsnag-4.9.1.tar.gz", hash = "sha256:2817577a47e253985fd0d9646d21ebe5094deabf40c1a5938567541c5f40ad79"},
+    {file = "bugsnag-4.9.2-py3-none-any.whl", hash = "sha256:c49d45bd1dacb7eea05159442851c2c3f0477f1b97092b08d60458a6a8e2bb55"},
+    {file = "bugsnag-4.9.2.tar.gz", hash = "sha256:33933c82ace14a51921e0b5f6796725bc0445ce99e2015b63312fda4bb4d9ec2"},
 ]
 
 [package.dependencies]
@@ -2923,13 +2923,15 @@ xmp = ["defusedxml"]
 
 [[package]]
 name = "pilmoji"
-version = "2.0.5"
+version = "2.0.6"
 description = "Pilmoji is an emoji renderer for Pillow, Python's imaging library."
 optional = false
 python-versions = ">=3.8.0"
 groups = ["main"]
-files = []
-develop = false
+files = [
+    {file = "pilmoji-2.0.6-py3-none-any.whl", hash = "sha256:9147d5cfd6ea91941621af99cd7e9bd52f561d58ee28e06f41f136a890212a05"},
+    {file = "pilmoji-2.0.6.tar.gz", hash = "sha256:b69270fdcf9d8ef74ef0b56c26b79b21b78fc1a3565b267fa8d38bf6c58ad97f"},
+]
 
 [package.dependencies]
 emoji = "*"
@@ -2937,12 +2939,6 @@ Pillow = "*"
 
 [package.extras]
 requests = ["requests"]
-
-[package.source]
-type = "git"
-url = "https://github.com/jay3332/pilmoji"
-reference = "2.0"
-resolved_reference = "71835c683fdab344713a8bdadb8b62a726cb1d7c"
 
 [[package]]
 name = "platformdirs"
@@ -4466,6 +4462,7 @@ description = "Ultra fast JSON encoder and decoder for Python"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
+markers = "sys_platform != \"win32\" and implementation_name == \"cpython\""
 files = [
     {file = "ujson-6.0.0-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:cca83e86a300db6c72847bc7acc259bf86481063aea408b07c8a96d649797b7f"},
     {file = "ujson-6.0.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:dc8510c8b5b8373e0789ca05ebffc0aaab6e8a8f86d67956c91bc37f43d4f989"},
@@ -5154,4 +5151,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "13e48b75662320e47057f2af300868628764968a677c2d527d68bf171ebd7545"
+content-hash = "323feda62297ca32824c0719367d3dcf4a89bb81980f8cc9c2eba3f86789cb3b"
