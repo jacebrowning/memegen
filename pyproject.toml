@@ -24,7 +24,7 @@ pygments = "^2.21.0"
 
 # Images
 pillow = "~13.0"
-khatt = "^0.19.0"
+khatt = "^0.20.0"
 pilmoji = "^2.0.6"
 spongemock = "~1.0.0"
 
